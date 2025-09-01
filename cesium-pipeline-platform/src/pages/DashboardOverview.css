@@ -1,0 +1,140 @@
+.dashboard-overview {
+  padding: 0;
+}
+
+.stats-row {
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  border-color: rgba(24, 144, 255, 0.3);
+}
+
+.stat-card .ant-card-body {
+  padding: 20px;
+}
+
+.stat-card .ant-statistic-title {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.stat-card .ant-statistic-content {
+  color: #fff;
+}
+
+.charts-row {
+  margin-bottom: 24px;
+}
+
+.chart-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  height: 100%;
+}
+
+.chart-card .ant-card-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+}
+
+.chart-card .ant-card-head-title {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.chart-card .ant-card-body {
+  padding: 16px;
+}
+
+.alerts-row {
+  margin-bottom: 24px;
+}
+
+.alerts-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+}
+
+.alerts-card .ant-card-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+}
+
+.alerts-card .ant-card-head-title {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.alerts-card .ant-card-body {
+  padding: 16px;
+}
+
+.alerts-table {
+  background: transparent;
+}
+
+.alerts-table .ant-table {
+  background: transparent;
+}
+
+.alerts-table .ant-table-thead > tr > th {
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-weight: 600;
+}
+
+.alerts-table .ant-table-tbody > tr > td {
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.alerts-table .ant-table-tbody > tr:hover > td {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .stats-row {
+    margin-bottom: 16px;
+  }
+  
+  .charts-row {
+    margin-bottom: 16px;
+  }
+  
+  .alerts-row {
+    margin-bottom: 16px;
+  }
+  
+  .stat-card .ant-card-body {
+    padding: 16px;
+  }
+  
+  .chart-card .ant-card-body {
+    padding: 12px;
+  }
+  
+  .alerts-card .ant-card-body {
+    padding: 12px;
+  }
+}

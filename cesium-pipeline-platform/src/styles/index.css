@@ -1,0 +1,384 @@
+/* 全局样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* Cesium 容器样式 */
+.cesium-viewer {
+  width: 100%;
+  height: 100%;
+}
+
+.cesium-viewer-bottom {
+  display: none;
+}
+
+.cesium-viewer-toolbar {
+  display: none;
+}
+
+.cesium-viewer-animationContainer {
+  display: none;
+}
+
+.cesium-viewer-timelineContainer {
+  display: none;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Ant Design 组件样式覆盖 */
+.ant-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.ant-card-head {
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.ant-card-head-title {
+  color: #fff;
+}
+
+.ant-table {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+.ant-table-thead > tr > th {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ant-table-tbody > tr > td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ant-modal-content {
+  background: rgba(0, 0, 0, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+}
+
+.ant-modal-header {
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ant-modal-title {
+  color: #fff;
+}
+
+.ant-modal-close {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ant-modal-close:hover {
+  color: #fff;
+}
+
+.ant-drawer-content {
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(20px);
+}
+
+.ant-drawer-header {
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ant-drawer-title {
+  color: #fff;
+}
+
+.ant-drawer-close {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ant-drawer-close:hover {
+  color: #fff;
+}
+
+.ant-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.ant-input:focus,
+.ant-input-focused {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+.ant-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.ant-select-selector {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #fff !important;
+}
+
+.ant-select-selection-placeholder {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.ant-select-dropdown {
+  background: rgba(0, 0, 0, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+}
+
+.ant-select-item {
+  color: #fff;
+}
+
+.ant-select-item-option-selected {
+  background: rgba(24, 144, 255, 0.2);
+}
+
+.ant-select-item-option-active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ant-btn {
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.ant-btn-primary {
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  border: none;
+  box-shadow: 0 2px 8px rgba(24, 144, 255, 0.3);
+}
+
+.ant-btn-primary:hover {
+  background: linear-gradient(135deg, #40a9ff, #1890ff);
+  box-shadow: 0 4px 12px rgba(24, 144, 255, 0.4);
+}
+
+.ant-statistic-title {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+
+.ant-statistic-content {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.ant-alert {
+  border-radius: 8px;
+  border: none;
+}
+
+.ant-alert-success {
+  background: rgba(46, 213, 115, 0.1);
+  color: #2ed573;
+}
+
+.ant-alert-warning {
+  background: rgba(255, 165, 2, 0.1);
+  color: #ffa502;
+}
+
+.ant-alert-error {
+  background: rgba(255, 71, 87, 0.1);
+  color: #ff4757;
+}
+
+.ant-alert-info {
+  background: rgba(24, 144, 255, 0.1);
+  color: #1890ff;
+}
+
+/* 错误监控面板样式 */
+.error-monitor-modal .ant-modal-content {
+  background: rgba(0, 0, 0, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+}
+
+.error-monitor-modal .ant-modal-header {
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.error-monitor-modal .ant-modal-title {
+  color: #fff;
+  font-weight: 600;
+}
+
+.error-table .ant-table-thead > tr > th {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.error-table .ant-table-tbody > tr > td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 12px 16px;
+}
+
+.error-table .ant-table-tbody > tr:hover > td {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.error-table .ant-pagination {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.error-table .ant-pagination-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.error-table .ant-pagination-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.error-table .ant-pagination-item-active {
+  background: #1890ff;
+  border-color: #1890ff;
+  color: #fff;
+}
+
+.error-table .ant-pagination-prev,
+.error-table .ant-pagination-next {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.error-table .ant-pagination-prev:hover,
+.error-table .ant-pagination-next:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* 动画效果 */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .ant-card {
+    margin: 8px;
+  }
+  
+  .ant-statistic-content {
+    font-size: 20px;
+  }
+  
+  .error-monitor-modal .ant-modal {
+    width: 95% !important;
+    margin: 10px;
+  }
+}
+
+/* 深色主题优化 */
+.ant-tag {
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.ant-tag-red {
+  background: rgba(255, 71, 87, 0.1);
+  border-color: rgba(255, 71, 87, 0.3);
+  color: #ff4757;
+}
+
+.ant-tag-orange {
+  background: rgba(255, 165, 2, 0.1);
+  border-color: rgba(255, 165, 2, 0.3);
+  color: #ffa502;
+}
+
+.ant-tag-blue {
+  background: rgba(24, 144, 255, 0.1);
+  border-color: rgba(24, 144, 255, 0.3);
+  color: #1890ff;
+}
+
+.ant-tag-green {
+  background: rgba(46, 213, 115, 0.1);
+  border-color: rgba(46, 213, 115, 0.3);
+  color: #2ed573;
+}

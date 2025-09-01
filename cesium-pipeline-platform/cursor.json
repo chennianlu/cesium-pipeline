@@ -1,0 +1,16 @@
+{
+  "$schema": "https://cursor.sh/schema.json",
+  "mcp": {
+    "servers": {
+      "stagewise": {
+        "command": "npx",
+        "args": ["stagewise", "-p", "3001", "-a", "5173"],
+        "env": {
+          "NODE_ENV": "development"
+        },
+        "cwd": "${workspaceFolder}",
+        "autoStart": true
+      }
+    }
+  }
+}

@@ -1,0 +1,431 @@
+/* 科幻蓝风格大屏布局样式 */
+.dashboard-container {
+  height: 100vh;
+  background: linear-gradient(135deg, #001529 0%, #003366 50%, #000c17 100%);
+  position: relative;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Cesium 地图容器 */
+.cesium-map-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* 顶部标题栏 - 科幻蓝风格 */
+.dashboard-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(90deg, rgba(0, 21, 41, 0.95) 0%, rgba(0, 51, 102, 0.95) 100%);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(24, 144, 255, 0.3);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(135deg, rgba(24, 144, 255, 0.2), rgba(47, 84, 235, 0.3));
+  padding: 8px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(24, 144, 255, 0.5);
+  box-shadow: 0 0 20px rgba(24, 144, 255, 0.3);
+}
+
+.logo img {
+  width: 45px;
+  height: 45px;
+  border-radius: 10px;
+  filter: drop-shadow(0 0 10px rgba(24, 144, 255, 0.6));
+}
+
+.title {
+  color: #fff;
+  margin: 0;
+  font-weight: 700;
+  font-size: 22px;
+  text-shadow: 0 0 10px rgba(24, 144, 255, 0.8);
+  letter-spacing: 1px;
+  background: linear-gradient(45deg, #fff, #1890ff, #13c2c2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header-center {
+  display: flex;
+  align-items: center;
+}
+
+.page-switch-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.page-switch-btn {
+  background: linear-gradient(135deg, rgba(24, 144, 255, 0.15), rgba(47, 84, 235, 0.25));
+  border: 1px solid rgba(24, 144, 255, 0.4);
+  color: #e6f7ff;
+  padding: 14px 28px;
+  border-radius: 12px;
+  backdrop-filter: blur(15px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-switch-btn::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, transparent, rgba(24, 144, 255, 0.3), transparent);
+  animation: shimmer 3s infinite linear;
+  z-index: -1;
+}
+
+.page-switch-btn:hover {
+  background: linear-gradient(135deg, rgba(24, 144, 255, 0.3), rgba(47, 84, 235, 0.4));
+  border-color: rgba(24, 144, 255, 0.8);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(24, 144, 255, 0.4);
+}
+
+.page-switch-btn.active {
+  background: linear-gradient(135deg, #1890ff, #096dd9, #0050b3);
+  border-color: #1890ff;
+  box-shadow: 0 0 30px rgba(24, 144, 255, 0.6), 0 8px 25px rgba(24, 144, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-icon {
+  font-size: 16px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.time-display,
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e6f7ff;
+  font-size: 15px;
+  font-weight: 500;
+  background: linear-gradient(135deg, rgba(24, 144, 255, 0.2), rgba(47, 84, 235, 0.3));
+  padding: 10px 20px;
+  border-radius: 25px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(24, 144, 255, 0.4);
+  box-shadow: 0 4px 15px rgba(24, 144, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.time-display:hover,
+.user-info:hover {
+  background: linear-gradient(135deg, rgba(24, 144, 255, 0.3), rgba(47, 84, 235, 0.4));
+  box-shadow: 0 6px 20px rgba(24, 144, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.time-icon,
+.user-icon {
+  font-size: 16px;
+}
+
+/* 左侧监控面板 - 磨砂玻璃效果 */
+.left-panel {
+  position: absolute;
+  top: 80px;
+  left: 0;
+  bottom: 0;
+  width: 320px;
+  background: linear-gradient(135deg, rgba(0, 21, 41, 0.7) 0%, rgba(0, 51, 102, 0.7) 100%);
+  backdrop-filter: blur(20px) saturate(200%);
+  -webkit-backdrop-filter: blur(20px) saturate(200%);
+  border-right: 1px solid rgba(24, 144, 255, 0.3);
+  z-index: 100;
+  overflow: hidden;
+  animation: slideInLeft 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    10px 0 40px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  border-radius: 0 20px 0 0;
+}
+
+/* 右侧监控面板 - 磨砂玻璃效果 */
+.right-panel {
+  position: absolute;
+  top: 80px;
+  right: 0;
+  bottom: 0;
+  width: 320px;
+  background: linear-gradient(135deg, rgba(0, 21, 41, 0.7) 0%, rgba(0, 51, 102, 0.7) 100%);
+  backdrop-filter: blur(20px) saturate(200%);
+  -webkit-backdrop-filter: blur(20px) saturate(200%);
+  border-left: 1px solid rgba(24, 144, 255, 0.3);
+  z-index: 100;
+  overflow: hidden;
+  animation: slideInRight 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    -10px 0 40px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  border-radius: 20px 0 0 0;
+}
+
+/* 面板内容样式 - 磨砂玻璃效果 */
+.left-panel-content,
+.right-panel-content {
+  padding: 24px;
+  color: #e6f7ff;
+  height: 100%;
+  overflow-y: auto;
+  background: linear-gradient(135deg, rgba(0, 21, 41, 0.6) 0%, rgba(0, 51, 102, 0.6) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.left-panel-content h3,
+.right-panel-content h3 {
+  color: #e6f7ff;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  text-align: center;
+  padding: 16px;
+  background: linear-gradient(135deg, rgba(24, 144, 255, 0.3), rgba(47, 84, 235, 0.4));
+  border-radius: 12px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(24, 144, 255, 0.5);
+  text-shadow: 0 2px 8px rgba(24, 144, 255, 0.6);
+  box-shadow: 0 4px 20px rgba(24, 144, 255, 0.2);
+}
+
+/* 统计数据样式 - 科幻蓝风格 */
+.monitoring-stats,
+.pipeline-stats,
+.data-analysis,
+.pipeline-analysis {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.stat-item,
+.analysis-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, rgba(24, 144, 255, 0.15), rgba(47, 84, 235, 0.25));
+  border-radius: 12px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(24, 144, 255, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-item::before,
+.analysis-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(24, 144, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.stat-item:hover,
+.analysis-item:hover {
+  background: linear-gradient(135deg, rgba(24, 144, 255, 0.25), rgba(47, 84, 235, 0.35));
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 8px 30px rgba(24, 144, 255, 0.3);
+  border-color: rgba(24, 144, 255, 0.6);
+}
+
+.stat-item:hover::before,
+.analysis-item:hover::before {
+  left: 100%;
+}
+
+.stat-label,
+.analysis-label {
+  color: rgba(230, 247, 255, 0.9);
+  font-size: 16px;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.stat-value,
+.analysis-value {
+  color: #e6f7ff;
+  font-size: 20px;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(24, 144, 255, 0.6);
+  background: linear-gradient(45deg, #e6f7ff, #91d5ff, #69c0ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-value.success {
+  background: linear-gradient(45deg, #52c41a, #73d13d, #95de64);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-value.warning {
+  background: linear-gradient(45deg, #faad14, #ffc53d, #ffd666);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-value.error {
+  background: linear-gradient(45deg, #ff4d4f, #ff7875, #ffa39e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 滚动条样式 - 科幻蓝风格 */
+.left-panel-content::-webkit-scrollbar,
+.right-panel-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.left-panel-content::-webkit-scrollbar-track,
+.right-panel-content::-webkit-scrollbar-track {
+  background: rgba(24, 144, 255, 0.1);
+  border-radius: 4px;
+}
+
+.left-panel-content::-webkit-scrollbar-thumb,
+.right-panel-content::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, rgba(24, 144, 255, 0.6), rgba(47, 84, 235, 0.8));
+  border-radius: 4px;
+  border: 1px solid rgba(24, 144, 255, 0.3);
+}
+
+.left-panel-content::-webkit-scrollbar-thumb:hover,
+.right-panel-content::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, rgba(24, 144, 255, 0.8), rgba(47, 84, 235, 1));
+  box-shadow: 0 0 10px rgba(24, 144, 255, 0.5);
+}
+
+/* 动画效果 - 科幻蓝风格 */
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+    filter: blur(20px);
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+    filter: blur(20px);
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(24, 144, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(24, 144, 255, 0.8), 0 0 60px rgba(24, 144, 255, 0.6);
+  }
+}
+
+/* 响应式设计 */
+@media (max-width: 1600px) {
+  .left-panel,
+  .right-panel {
+    width: 280px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .left-panel,
+  .right-panel {
+    width: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    padding: 0 16px;
+    height: 60px;
+  }
+  
+  .title {
+    font-size: 16px;
+  }
+  
+  .page-switch-btn {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+  
+  .left-panel,
+  .right-panel {
+    width: 200px;
+  }
+}
